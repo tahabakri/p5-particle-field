@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>p5-particle-field — cursor-reactive particles</title>
+  <meta name="description" content="A cursor-reactive particle field — stir ~600 shapes, click to ripple, toggle gravity. Built with p5.js + Vite." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="canvas-holder"></div>
+  <div class="vignette"></div>
+
+  <main class="stage">
+    <p class="kicker"><span class="dot"></span>Open-source · MIT</p>
+    <h1>Move. Stir.<br /><span class="accent">Ripple.</span></h1>
+    <div class="row">
+      <a class="btn" href="https://github.com/tahabakri/p5-particle-field" target="_blank" rel="noopener">View on GitHub →</a>
+      <span class="meta">~600 particles · spatial grid · 60fps</span>
+    </div>
+  </main>
+
+  <div class="controls">
+    <button id="reset-btn">Reset</button>
+    <button id="gravity-btn">Gravity: off</button>
+  </div>
+  <p class="hint">move your cursor to stir · click to ripple</p>
+  <p class="credit">Recreated in p5.js</p>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

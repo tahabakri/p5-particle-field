@@ -1,0 +1,195 @@
+:root {
+  --blue: #1e2bd6;
+  --cream: #f2eee4;
+  --lime: #d6ff4f;
+  --white: #ffffff;
+  --display: "Syne", sans-serif;
+  --accent-font: "Instrument Serif", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--blue);
+  color: var(--cream);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  cursor: crosshair;
+}
+
+#canvas-holder {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+#canvas-holder canvas { display: block; }
+
+/* subtle vignette so the centred text always reads over the particles */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(30, 43, 214, 0) 35%, rgba(20, 28, 150, 0.55) 100%);
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  pointer-events: none;            /* let the cursor reach the canvas */
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.85;
+  margin-bottom: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.kicker .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 0 rgba(214, 255, 79, 0.7);
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(214, 255, 79, 0.6); }
+  70% { box-shadow: 0 0 0 12px rgba(214, 255, 79, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(214, 255, 79, 0); }
+}
+
+h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3rem, 12vw, 11rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-shadow: 0 6px 40px rgba(10, 16, 90, 0.45);
+}
+h1 .accent {
+  font-family: var(--accent-font);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--lime);
+  letter-spacing: 0;
+}
+
+.row {
+  margin-top: 2.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: auto;            /* re-enable for the interactive bits */
+}
+.btn {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--blue);
+  background: var(--lime);
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 10px 30px -10px rgba(214, 255, 79, 0.6);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(214, 255, 79, 0.75); }
+.btn:active { transform: translateY(0); }
+.email {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(242, 238, 228, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease;
+}
+.email:hover { border-color: var(--cream); }
+.meta {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  opacity: 0.7;
+}
+
+/* quiet UI in the corners */
+.controls {
+  position: fixed;
+  left: clamp(1.2rem, 4vw, 2.4rem);
+  bottom: clamp(1.2rem, 4vw, 2.4rem);
+  z-index: 3;
+  display: flex;
+  gap: 0.6rem;
+}
+.controls button {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: transparent;
+  border: 1px solid rgba(242, 238, 228, 0.3);
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.controls button:hover { border-color: var(--cream); }
+.controls button.on { color: var(--lime); border-color: var(--lime); }
+
+.hint {
+  position: fixed;
+  bottom: clamp(1.2rem, 4vw, 2.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.55;
+  pointer-events: none;
+  text-align: center;
+}
+.credit {
+  position: fixed;
+  right: clamp(1.2rem, 4vw, 2.4rem);
+  bottom: clamp(1.2rem, 4vw, 2.4rem);
+  z-index: 3;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .hint, .credit { display: none; }
+  .row { margin-top: 2rem; gap: 1.1rem; }
+}
